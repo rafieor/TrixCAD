@@ -1,0 +1,34 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Rafi Suryaputra Susanto (rafieor)
+Project: TrixCAD (https://github.com/rafieor/TrixCAD)
+
+All rights reserved.
+
+1. Ownership & Copyright
+   This software, its source code, 3D models, component catalogs, algorithms,
+   documentation, and compiled binaries ("TrixCAD") are the exclusive
+   intellectual property of Rafi Suryaputra Susanto (rafieor).
+
+2. Permitted Use
+   End users are granted a limited, non-exclusive, revocable right to download
+   and execute official compiled releases of TrixCAD for personal, educational,
+   or prototyping use.
+
+3. Restrictions
+   Without prior written permission from the copyright holder (rafieor), you
+   may NOT:
+   - Copy, fork for redistribution, clone, or republish the source code or
+     compiled binaries;
+   - Modify, create derivative works, or remove/alter copyright watermarks
+     or attribution notices;
+   - Reverse engineer, decompile, disassemble, or extract embedded assets;
+   - Scrape, harvest, mine, or use this repository, its source code, or its
+     assets for automated AI/ML training, fine-tuning, dataset creation, or
+     automated code replication (TDM rights expressly reserved under W3C
+     TDM Reservation Protocol / EU DSM Directive Art. 4(3)).
+
+4. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+   DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.

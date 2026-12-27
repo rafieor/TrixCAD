@@ -1,0 +1,9 @@
+# TrixCAD™ — Copyright (c) 2026 Rafi Suryaputra Susanto (rafieor). All Rights Reserved.
+# Machine-readable AI Training & Automated Code Cloning Opt-Out Policy.
+
+User-Agent: *
+Disallow: /
+TDM-Reservation: 1
+TDM-Policy: https://github.com/rafieor/TrixCAD/blob/main/LICENSE
+License: All-Rights-Reserved
+Copyright: Copyright (c) 2026 Rafi Suryaputra Susanto (rafieor)

@@ -1,0 +1,168 @@
+<!--
+  TrixCAD™ — Copyright (c) 2026 Rafi Suryaputra Susanto (rafieor). All Rights Reserved.
+  Official Website: https://rafieor.github.io/TrixCAD/ | License: Proprietary (See LICENSE)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrixCAD — Perfboard &amp; Matrix PCB Auto-Router, 3D CAD &amp; MCU Simulator</title>
+  <meta name="description" content="Native Windows desktop PCB Auto-Router, Real-Time MCU Simulator, KiCad-style 3D Viewer &amp; Auto 3D Printable Case Studio by rafieor." />
+  <style>
+    :root {
+      --bg: #0d1016; --surface: #141923; --surface2: #1b2230; --border: #263144;
+      --text: #e6edf7; --muted: #94a3b8; --accent: #38bdf8; --accent2: #0284c7; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, rgba(56,189,248,0.12), transparent 42%), var(--bg);
+      color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(13,16,22,0.85);
+      backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20;
+    }
+    .nav { height: 62px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: #fff; }
+    .badge {
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px; padding: 2px 8px;
+      border-radius: 999px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
+    }
+    .hero { padding: 76px 0 54px; text-align: center; }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.03em; margin: 16px auto 18px; max-width: 820px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 680px; margin: 0 auto 30px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(135deg, #0ea5e9, #0284c7); border-color: #38bdf8; color: #fff; box-shadow: 0 8px 28px rgba(14,165,233,0.28); }
+    .btn.primary:hover { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 12.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+    .meta-strip span b { color: var(--ok); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; padding: 28px 0 64px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: rgba(56,189,248,0.55); }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .tag { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+    .specs {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px; margin-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px;
+    }
+    .stat b { display: block; font-size: 26px; font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
+    .stat span { font-size: 13px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 38px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>TrixCAD</span>
+        <span class="badge" id="ver-badge">v2.4.0</span>
+      </div>
+      <div style="display:flex;gap:18px;font-size:13.5px;">
+        <a href="#features">Features</a>
+        <a href="https://github.com/rafieor/TrixCAD/releases">Releases</a>
+        <a href="https://github.com/rafieor/TrixCAD/blob/main/LICENSE">License</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Native Windows Desktop CAD • 100% Offline • Signed by rafieor</span>
+      <h1>Perfboard &amp; Matrix PCB Auto-Router, Real-Time MCU Simulator &amp; 3D Case Studio</h1>
+      <p>Design single-layer, double-layer, and stripboard PCBs in minutes. Auto-route 0-jumper layouts with AI, code ESP32/Arduino live, preview in KiCad-style WebGL 3D, and export print-ready 3D slider cases &amp; Gerbers.</p>
+      <div class="cta-row">
+        <a id="dl-setup" class="btn primary" href="https://github.com/rafieor/TrixCAD/releases/download/v2.4.0/TrixCAD-Setup-2.4.0.exe">Download Installer (.exe)</a>
+        <a id="dl-portable" class="btn" href="https://github.com/rafieor/TrixCAD/releases/download/v2.4.0/TrixCAD.exe">Download Portable (TrixCAD.exe)</a>
+        <a class="btn" href="https://github.com/rafieor/TrixCAD/releases">All Releases &amp; SHA-256</a>
+      </div>
+      <div class="meta-strip">
+        <span><b>Windows 10 / 11</b> (x64)</span>
+        <span><b>~1.8 MB</b> Single-File Native</span>
+        <span><b>1-Click</b> In-App Auto-Update</span>
+        <span><b>0</b> External Dependencies</span>
+      </div>
+    </section>
+
+    <section class="specs">
+      <div class="stat"><b>150</b><span>Verified 2.54 mm Parts + 3D Models</span></div>
+      <div class="stat"><b>0-Jump</b><span>AI Planar Placement &amp; GPIO Pin-Swap</span></div>
+      <div class="stat"><b>WebGL 3D</b><span>Real 3D Pixel-Matrix OLED / LCD</span></div>
+      <div class="stat"><b>.STL + .ZIP</b><span>Slider / M3 Screw 3D Case &amp; Gerbers</span></div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <div class="tag">01 / AI AUTO-ROUTER</div>
+        <h3>AI 0-Jumper Solver &amp; GPIO Pin-Swap</h3>
+        <p>PathFinder congestion negotiation + evolutionary non-overlapping placement automatically finds 0-jumper layouts, or suggests 1-click GPIO pin swaps and minimal-jumper routing.</p>
+      </div>
+      <div class="card">
+        <div class="tag">02 / KICAD-STYLE 3D</div>
+        <h3>Hardware WebGL 3D PCB Viewer</h3>
+        <p>6 solder mask colors, ENIG Gold &amp; HASL Silver finishes, rounded PCB corners, dedicated 3D models for all 150 parts, live 3D pixel-matrix OLED/LCD text, and 2D/3D net highlighting.</p>
+      </div>
+      <div class="card">
+        <div class="tag">03 / LIVE SIMULATION</div>
+        <h3>Real-Time MCU IDE &amp; 4-Ch Scope</h3>
+        <p>Write and run Arduino C++ or MicroPython on ESP32, Arduino, Pico, and STM32 with dynamic sensor controls, Overvoltage (5V→3.3V) ERC, power budget estimator, and digital oscilloscope.</p>
+      </div>
+      <div class="card">
+        <div class="tag">04 / 3D ENCLOSURE</div>
+        <h3>Auto 3D Printable Case Studio</h3>
+        <p>Generates zero-support rounded-corner enclosures with Sliding Rail Lid (no screws), 4× M3 Screw Lid, or Snap-Fit Lid, automatic USB/OLED/knob cutouts, Cutout Fine-Tuner, and raised 3D Lid Emboss text.</p>
+      </div>
+      <div class="card">
+        <div class="tag">05 / UNIVERSAL IMPORT</div>
+        <h3>Wokwi, KiCad, EasyEDA &amp; SPICE</h3>
+        <p>Import existing schematics and diagrams directly into TrixCAD, automatically map components to the 150-part library, wire all nets, and auto-place + auto-route in one click.</p>
+      </div>
+      <div class="card">
+        <div class="tag">06 / FABRICATION</div>
+        <h3>Gerber, Drill, STL &amp; Printable PDF</h3>
+        <p>Export fabrication-ready RS-274X Gerber + Excellon Drill archives for JLCPCB/PCBWay, 1:1 mm Printable Assembly &amp; Solder Sheets (PDF/Print), 1:1 mm SVGs, and BOM CSV.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <b>TrixCAD™</b> — Copyright © 2026 Rafi Suryaputra Susanto (rafieor). All Rights Reserved.<br/>
+      Proprietary Software • Automated AI scraping &amp; reverse engineering prohibited.
+    </div>
+  </footer>
+
+  <script>
+    fetch('https://api.github.com/repos/rafieor/TrixCAD/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.tag_name) return;
+        document.getElementById('ver-badge').textContent = d.tag_name;
+        const setup = (d.assets || []).find(a => /Setup.*\.exe$/i.test(a.name));
+        const exe = (d.assets || []).find(a => /^TrixCAD\.exe$/i.test(a.name));
+        if (setup) {
+          const el = document.getElementById('dl-setup');
+          el.href = setup.browser_download_url;
+          el.textContent = `Download Installer (${d.tag_name})`;
+        }
+        if (exe) document.getElementById('dl-portable').href = exe.browser_download_url;
+      }).catch(() => {});
+  </script>
+</body>
+</html>
