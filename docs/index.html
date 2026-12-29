@@ -7,7 +7,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrixCAD v5.0 — Schematic, Matrix &amp; Custom 45° PCB, SPICE &amp; 3D CAD Studio</title>
+  <title>TrixCAD v5.2 — Schematic, Matrix &amp; Custom 45° PCB, Firmware &amp; 3D Studio</title>
   <meta name="description" content="Self-contained Windows x64 EDA Studio: Multi-sheet Schematic, Matrix & Custom 4-Layer 45° PCB Auto-Router, SPICE Oscilloscope, 3D PBR + STEP AP214 & Interactive BOM by rafieor." />
   <style>
     :root {
@@ -74,7 +74,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand"><span>TrixCAD</span><span class="badge" id="ver-badge">v5.0.0</span></div>
+      <div class="brand"><span>TrixCAD</span><span class="badge" id="ver-badge">v5.2.0</span></div>
       <div style="display:flex;gap:18px;font-size:13px;">
         <a href="#preview">Live Preview</a>
         <a href="#features">Features</a>
@@ -90,9 +90,9 @@
       <h1>Schematic, Matrix &amp; Custom 45° PCB, SPICE &amp; 3D Studio</h1>
       <p>All-in-one desktop EDA for makers and hardware engineers: multi-sheet schematic capture, 0-jumper Matrix PCB &amp; KiCad-style 2L/4L Custom PCB router, SPICE oscilloscope, PBR 3D + STEP AP214 &amp; Interactive BOM.</p>
       <div class="cta-row">
-        <a id="dl-setup" class="btn primary" href="https://github.com/rafieor/TrixCAD/releases/download/v5.0.0/TrixCAD-Setup-5.0.0.exe">Download Installer (49.8 MB)</a>
-        <a id="dl-portable" class="btn" href="https://github.com/rafieor/TrixCAD/releases/download/v5.0.0/TrixCAD.exe">Download Portable (TrixCAD.exe)</a>
-        <a class="btn" href="https://github.com/rafieor/TrixCAD/releases">All Releases &amp; SHA-256</a>
+        <a id="dl-setup" class="btn primary" href="https://github.com/rafieor/TrixCAD/releases/download/v5.2.0/TrixCAD-Setup-5.2.0.exe">Download Installer v5.2.0 (49.8 MB)</a>
+        <a id="dl-portable" class="btn" href="https://github.com/rafieor/TrixCAD/releases/download/v5.2.0/TrixCAD.exe">Download Portable (TrixCAD.exe)</a>
+        <a class="btn" href="https://github.com/rafieor/TrixCAD/releases/latest">Latest Release &amp; SHA-256</a>
       </div>
       <div class="meta-strip">
         <span><b>Windows 10 / 11</b> (x64)</span>
@@ -181,6 +181,26 @@
     };
     document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
     setTab('pcb');
+    fetch('https://api.github.com/repos/rafieor/TrixCAD/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        const tag = rel.tag_name;
+        const vb = document.getElementById('ver-badge');
+        if (vb) vb.textContent = tag;
+        const setupAsset = (rel.assets || []).find(a => /^TrixCAD-Setup-.*\.exe$/i.test(a.name));
+        const portAsset  = (rel.assets || []).find(a => /^TrixCAD\.exe$/i.test(a.name));
+        if (setupAsset) {
+          const el = document.getElementById('dl-setup');
+          el.href = setupAsset.browser_download_url;
+          el.textContent = `Download Installer ${tag} (${(setupAsset.size / 1048576).toFixed(1)} MB)`;
+        }
+        if (portAsset) {
+          const el = document.getElementById('dl-portable');
+          el.href = portAsset.browser_download_url;
+          el.textContent = `Download Portable (${(portAsset.size / 1048576).toFixed(1)} MB)`;
+        }
+      }).catch(() => {});
   </script>
 </body>
 </html>
