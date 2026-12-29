@@ -7,74 +7,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrixCAD — Perfboard &amp; Matrix PCB Auto-Router, 3D CAD &amp; MCU Simulator</title>
-  <meta name="description" content="Native Windows desktop PCB Auto-Router, Real-Time MCU Simulator, KiCad-style 3D Viewer &amp; Auto 3D Printable Case Studio by rafieor." />
+  <title>TrixCAD v5.0 — Schematic, Matrix &amp; Custom 45° PCB, SPICE &amp; 3D CAD Studio</title>
+  <meta name="description" content="Self-contained Windows x64 EDA Studio: Multi-sheet Schematic, Matrix & Custom 4-Layer 45° PCB Auto-Router, SPICE Oscilloscope, 3D PBR + STEP AP214 & Interactive BOM by rafieor." />
   <style>
     :root {
-      --bg: #0d1016; --surface: #141923; --surface2: #1b2230; --border: #263144;
-      --text: #e6edf7; --muted: #94a3b8; --accent: #38bdf8; --accent2: #0284c7; --ok: #34d399;
+      --bg: #000000; --surface: #0b0b0d; --surface2: #121215; --border: #222226;
+      --text: #ededed; --muted: #8a8a93; --accent: #0078d4; --accent2: #38bdf8; --ok: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: radial-gradient(circle at 18% 0%, rgba(56,189,248,0.12), transparent 42%), var(--bg);
+      font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(0,120,212,0.14), transparent 44%), var(--bg);
       color: var(--text); line-height: 1.6;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent2); text-decoration: none; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     header {
-      border-bottom: 1px solid var(--border); background: rgba(13,16,22,0.85);
+      border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.88);
       backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20;
     }
-    .nav { height: 62px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: #fff; }
+    .nav { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fff; }
     .badge {
       font-family: ui-monospace, Consolas, monospace; font-size: 11px; padding: 2px 8px;
-      border-radius: 999px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
+      border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: var(--accent2);
     }
-    .hero { padding: 76px 0 54px; text-align: center; }
-    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.03em; margin: 16px auto 18px; max-width: 820px; }
-    .hero p { color: var(--muted); font-size: 17px; max-width: 680px; margin: 0 auto 30px; }
+    .hero { padding: 68px 0 42px; text-align: center; }
+    .hero h1 { font-size: clamp(30px, 4.8vw, 50px); line-height: 1.12; letter-spacing: -0.03em; margin: 14px auto 16px; max-width: 820px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 680px; margin: 0 auto 28px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 7px;
       font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-    .btn.primary { background: linear-gradient(135deg, #0ea5e9, #0284c7); border-color: #38bdf8; color: #fff; box-shadow: 0 8px 28px rgba(14,165,233,0.28); }
-    .btn.primary:hover { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
-    .meta-strip { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 12.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent2); }
+    .btn.primary { background: var(--accent); border-color: var(--accent2); color: #fff; box-shadow: 0 8px 26px rgba(0,120,212,0.32); }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 12px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
     .meta-strip span b { color: var(--ok); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; padding: 28px 0 64px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
-      transition: border-color 0.15s ease;
+    .demo-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin: 28px 0 44px;
     }
-    .card:hover { border-color: rgba(56,189,248,0.55); }
-    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 13.5px; color: var(--muted); }
-    .tag { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+    .demo-bar {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+      background: var(--surface2); border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .tabs { display: flex; gap: 6px; }
+    .tab { background: #18181b; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 5px; cursor: pointer; font-size: 11.5px; }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent2); }
+    .demo-stage { padding: 18px; background: #040405; min-height: 240px; display: flex; align-items: center; justify-content: center; }
     .specs {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 26px; margin-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px;
+      padding: 24px; margin-bottom: 42px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px;
     }
-    .stat b { display: block; font-size: 26px; font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
-    .stat span { font-size: 13px; color: var(--muted); }
-    footer {
-      border-top: 1px solid var(--border); padding: 26px 0 38px; text-align: center;
-      font-size: 12.5px; color: var(--muted);
-    }
+    .stat b { display: block; font-size: 24px; font-family: ui-monospace, Consolas, monospace; color: var(--accent2); }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; padding: 0 0 60px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .card h3 { font-size: 15.5px; margin-bottom: 6px; color: #fff; }
+    .card p { font-size: 13px; color: var(--muted); }
+    .tag { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--accent2); margin-bottom: 6px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 36px; text-align: center; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand">
-        <span>TrixCAD</span>
-        <span class="badge" id="ver-badge">v2.4.0</span>
-      </div>
-      <div style="display:flex;gap:18px;font-size:13.5px;">
+      <div class="brand"><span>TrixCAD</span><span class="badge" id="ver-badge">v5.0.0</span></div>
+      <div style="display:flex;gap:18px;font-size:13px;">
+        <a href="#preview">Live Preview</a>
         <a href="#features">Features</a>
         <a href="https://github.com/rafieor/TrixCAD/releases">Releases</a>
         <a href="https://github.com/rafieor/TrixCAD/blob/main/LICENSE">License</a>
@@ -84,85 +86,101 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">Native Windows Desktop CAD • 100% Offline • Signed by rafieor</span>
-      <h1>Perfboard &amp; Matrix PCB Auto-Router, Real-Time MCU Simulator &amp; 3D Case Studio</h1>
-      <p>Design single-layer, double-layer, and stripboard PCBs in minutes. Auto-route 0-jumper layouts with AI, code ESP32/Arduino live, preview in KiCad-style WebGL 3D, and export print-ready 3D slider cases &amp; Gerbers.</p>
+      <span class="badge">Self-Contained Windows x64 • 100% Offline • Signed by rafieor</span>
+      <h1>Schematic, Matrix &amp; Custom 45° PCB, SPICE &amp; 3D Studio</h1>
+      <p>All-in-one desktop EDA for makers and hardware engineers: multi-sheet schematic capture, 0-jumper Matrix PCB &amp; KiCad-style 2L/4L Custom PCB router, SPICE oscilloscope, PBR 3D + STEP AP214 &amp; Interactive BOM.</p>
       <div class="cta-row">
-        <a id="dl-setup" class="btn primary" href="https://github.com/rafieor/TrixCAD/releases/download/v2.4.0/TrixCAD-Setup-2.4.0.exe">Download Installer (.exe)</a>
-        <a id="dl-portable" class="btn" href="https://github.com/rafieor/TrixCAD/releases/download/v2.4.0/TrixCAD.exe">Download Portable (TrixCAD.exe)</a>
+        <a id="dl-setup" class="btn primary" href="https://github.com/rafieor/TrixCAD/releases/download/v5.0.0/TrixCAD-Setup-5.0.0.exe">Download Installer (49.8 MB)</a>
+        <a id="dl-portable" class="btn" href="https://github.com/rafieor/TrixCAD/releases/download/v5.0.0/TrixCAD.exe">Download Portable (TrixCAD.exe)</a>
         <a class="btn" href="https://github.com/rafieor/TrixCAD/releases">All Releases &amp; SHA-256</a>
       </div>
       <div class="meta-strip">
         <span><b>Windows 10 / 11</b> (x64)</span>
-        <span><b>~1.8 MB</b> Single-File Native</span>
-        <span><b>1-Click</b> In-App Auto-Update</span>
-        <span><b>0</b> External Dependencies</span>
+        <span><b>49.8 MB</b> Self-Contained</span>
+        <span><b>0</b> Runtime Prerequisites</span>
+        <span><b>176</b> THT + SMD/LCSC Parts</span>
       </div>
+    </section>
+
+    <section id="preview" class="demo-box">
+      <div class="demo-bar">
+        <span style="font-family:Consolas,monospace;color:var(--muted);">INTERACTIVE PREVIEW • ESP32 + OLED + DHT22</span>
+        <div class="tabs">
+          <button class="tab active" data-tab="pcb">Custom 45° PCB</button>
+          <button class="tab" data-tab="sch">Schematic</button>
+          <button class="tab" data-tab="scope">SPICE Scope</button>
+        </div>
+      </div>
+      <div class="demo-stage" id="demo-stage"></div>
     </section>
 
     <section class="specs">
-      <div class="stat"><b>150</b><span>Verified 2.54 mm Parts + 3D Models</span></div>
-      <div class="stat"><b>0-Jump</b><span>AI Planar Placement &amp; GPIO Pin-Swap</span></div>
-      <div class="stat"><b>WebGL 3D</b><span>Real 3D Pixel-Matrix OLED / LCD</span></div>
-      <div class="stat"><b>.STL + .ZIP</b><span>Slider / M3 Screw 3D Case &amp; Gerbers</span></div>
+      <div class="stat"><b>176</b><span>THT + SMD Parts w/ LCSC &amp; 3D Models</span></div>
+      <div class="stat"><b>2L / 4L</b><span>45° Octilinear AI Router + Diff 90Ω</span></div>
+      <div class="stat"><b>SPICE</b><span>MNA Solver + 4-Ch Oscilloscope</span></div>
+      <div class="stat"><b>7 Exports</b><span>Gerber, KiCad, STEP, GLB, STL, DXF, iBOM</span></div>
     </section>
 
     <section id="features" class="grid">
-      <div class="card">
-        <div class="tag">01 / AI AUTO-ROUTER</div>
-        <h3>AI 0-Jumper Solver &amp; GPIO Pin-Swap</h3>
-        <p>PathFinder congestion negotiation + evolutionary non-overlapping placement automatically finds 0-jumper layouts, or suggests 1-click GPIO pin swaps and minimal-jumper routing.</p>
-      </div>
-      <div class="card">
-        <div class="tag">02 / KICAD-STYLE 3D</div>
-        <h3>Hardware WebGL 3D PCB Viewer</h3>
-        <p>6 solder mask colors, ENIG Gold &amp; HASL Silver finishes, rounded PCB corners, dedicated 3D models for all 150 parts, live 3D pixel-matrix OLED/LCD text, and 2D/3D net highlighting.</p>
-      </div>
-      <div class="card">
-        <div class="tag">03 / LIVE SIMULATION</div>
-        <h3>Real-Time MCU IDE &amp; 4-Ch Scope</h3>
-        <p>Write and run Arduino C++ or MicroPython on ESP32, Arduino, Pico, and STM32 with dynamic sensor controls, Overvoltage (5V→3.3V) ERC, power budget estimator, and digital oscilloscope.</p>
-      </div>
-      <div class="card">
-        <div class="tag">04 / 3D ENCLOSURE</div>
-        <h3>Auto 3D Printable Case Studio</h3>
-        <p>Generates zero-support rounded-corner enclosures with Sliding Rail Lid (no screws), 4× M3 Screw Lid, or Snap-Fit Lid, automatic USB/OLED/knob cutouts, Cutout Fine-Tuner, and raised 3D Lid Emboss text.</p>
-      </div>
-      <div class="card">
-        <div class="tag">05 / UNIVERSAL IMPORT</div>
-        <h3>Wokwi, KiCad, EasyEDA &amp; SPICE</h3>
-        <p>Import existing schematics and diagrams directly into TrixCAD, automatically map components to the 150-part library, wire all nets, and auto-place + auto-route in one click.</p>
-      </div>
-      <div class="card">
-        <div class="tag">06 / FABRICATION</div>
-        <h3>Gerber, Drill, STL &amp; Printable PDF</h3>
-        <p>Export fabrication-ready RS-274X Gerber + Excellon Drill archives for JLCPCB/PCBWay, 1:1 mm Printable Assembly &amp; Solder Sheets (PDF/Print), 1:1 mm SVGs, and BOM CSV.</p>
-      </div>
+      <div class="card"><div class="tag">01 / SCHEMATIC</div><h3>Multi-Sheet &amp; Net-Label Wiring</h3><p>Power / MCU / IO sheets, orthogonal routing, and KiCad-style Net Labels that auto-connect matching nets cleanly.</p></div>
+      <div class="card"><div class="tag">02 / CUSTOM PCB</div><h3>2L/4L Stackup, Custom Outlines &amp; 45° AI</h3><p>Rect, Circle, Heart, and L-Shape board outlines, IPC-2152 thermal heatmap, Diff Pair 90Ω analyzer, and JLCPCB DRC.</p></div>
+      <div class="card"><div class="tag">03 / SPICE &amp; SIM</div><h3>MNA Solver &amp; Virtual Oscilloscope</h3><p>Live MCU code execution, DC operating point solver, 4-channel oscilloscope (Vpp/Hz/Duty), and built-in EE calculators.</p></div>
+      <div class="card"><div class="tag">04 / 3D &amp; MCAD</div><h3>PBR 3D, Exploded View &amp; STEP AP214</h3><p>3D collision/clearance checker, sliding 3D-printable cases, plus real .STEP, .GLB, .STL, and laser-cut .DXF exports.</p></div>
+      <div class="card"><div class="tag">05 / PCBA &amp; BOM</div><h3>SMD/LCSC Catalog &amp; Interactive BOM</h3><p>0603/0805/SOIC/QFN/LQFP/WROOM parts with LCSC codes, JLCPCB CPL, and offline clickable Interactive HTML BOM.</p></div>
+      <div class="card"><div class="tag">06 / PRO UX</div><h3>Jet Black Theme &amp; Command Palette</h3><p>Pitch-black CAD UI, Ctrl+Shift+P Command Palette, Project Snapshots, 60s auto-save, and 7 built-in starter templates.</p></div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <b>TrixCAD™</b> — Copyright © 2026 Rafi Suryaputra Susanto (rafieor). All Rights Reserved.<br/>
-      Proprietary Software • Automated AI scraping &amp; reverse engineering prohibited.
-    </div>
+    <div class="wrap">TrixCAD™ — Copyright &copy; 2026 Rafi Suryaputra Susanto (rafieor). All Rights Reserved.</div>
   </footer>
 
   <script>
-    fetch('https://api.github.com/repos/rafieor/TrixCAD/releases/latest')
-      .then(r => r.ok ? r.json() : null)
-      .then(d => {
-        if (!d || !d.tag_name) return;
-        document.getElementById('ver-badge').textContent = d.tag_name;
-        const setup = (d.assets || []).find(a => /Setup.*\.exe$/i.test(a.name));
-        const exe = (d.assets || []).find(a => /^TrixCAD\.exe$/i.test(a.name));
-        if (setup) {
-          const el = document.getElementById('dl-setup');
-          el.href = setup.browser_download_url;
-          el.textContent = `Download Installer (${d.tag_name})`;
-        }
-        if (exe) document.getElementById('dl-portable').href = exe.browser_download_url;
-      }).catch(() => {});
+    const stage = document.getElementById('demo-stage');
+    const views = {
+      pcb: `<svg viewBox="0 0 600 220" width="100%" style="max-width:680px;background:#0c0c0e;border:1px solid #26262b;border-radius:8px;">
+        <rect x="20" y="14" width="560" height="192" rx="10" fill="#0c0c0e" stroke="#e6e600" stroke-width="1.5"/>
+        <polyline points="110,70 190,70 220,100 340,100" fill="none" stroke="#c83434" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="110,95 175,95 205,125 340,125" fill="none" stroke="#c83434" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="110,145 210,145 240,175 460,175" fill="none" stroke="#4d7fc4" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="380,70 430,70 460,100 500,100" fill="none" stroke="#c83434" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="55" y="45" width="75" height="125" rx="4" fill="#141418" stroke="#f2eda1" stroke-width="1.2"/>
+        <text x="92" y="112" text-anchor="middle" fill="#f2eda1" font-family="Consolas" font-size="12">ESP32</text>
+        <rect x="330" y="55" width="60" height="85" rx="4" fill="#141418" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="360" y="102" text-anchor="middle" fill="#38bdf8" font-family="Consolas" font-size="11">OLED</text>
+        <rect x="460" y="80" width="75" height="105" rx="4" fill="#141418" stroke="#34d399" stroke-width="1.2"/>
+        <text x="497" y="136" text-anchor="middle" fill="#34d399" font-family="Consolas" font-size="11">DHT22</text>
+        <circle cx="220" cy="100" r="4" fill="#d4a656"/><circle cx="240" cy="175" r="4" fill="#d4a656"/>
+      </svg>`,
+      sch: `<svg viewBox="0 0 600 220" width="100%" style="max-width:680px;background:#040405;border:1px solid #26262b;border-radius:8px;">
+        <rect x="60" y="45" width="110" height="130" rx="3" fill="#111113" stroke="#71717a" stroke-width="1.5"/>
+        <text x="115" y="114" text-anchor="middle" fill="#ededed" font-family="Consolas" font-size="12">U1 ESP32</text>
+        <rect x="270" y="55" width="95" height="80" rx="3" fill="#111113" stroke="#71717a" stroke-width="1.5"/>
+        <text x="317" y="99" text-anchor="middle" fill="#ededed" font-family="Consolas" font-size="11">DSP1 OLED</text>
+        <rect x="450" y="80" width="90" height="70" rx="3" fill="#111113" stroke="#71717a" stroke-width="1.5"/>
+        <text x="495" y="119" text-anchor="middle" fill="#ededed" font-family="Consolas" font-size="11">S1 DHT22</text>
+        <polyline points="170,80 220,80 220,80 270,80" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <polyline points="170,105 220,105 220,105 270,105" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <polyline points="170,145 410,145 410,115 450,115" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <rect x="195" y="64" width="44" height="14" rx="2" fill="#18181b" stroke="#facc15"/><text x="217" y="74" text-anchor="middle" fill="#fde047" font-family="Consolas" font-size="9">I2C_SCL</text>
+        <rect x="385" y="128" width="46" height="14" rx="2" fill="#18181b" stroke="#facc15"/><text x="408" y="138" text-anchor="middle" fill="#fde047" font-family="Consolas" font-size="9">+3V3</text>
+      </svg>`,
+      scope: `<svg viewBox="0 0 600 220" width="100%" style="max-width:680px;background:#040405;border:1px solid #26262b;border-radius:8px;">
+        <text x="16" y="22" fill="#a1a1aa" font-family="Consolas" font-size="10">SPICE SCOPE • 50 ms/div • AUTO-TRIGGER</text>
+        <path d="M 16 58 Q 160 55 300 58 T 584 58" fill="none" stroke="#facc15" stroke-width="2"/>
+        <text x="16" y="48" fill="#facc15" font-family="Consolas" font-size="10">CH1 3.3V Rail   Vpp:0.06V  DC</text>
+        <polyline points="16,130 80,130 80,90 160,90 160,130 240,130 240,90 320,90 320,130 400,130 400,90 480,90 480,130 584,130" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <text x="16" y="84" fill="#38bdf8" font-family="Consolas" font-size="10">CH2 GPIO PWM   Vpp:3.30V  25.0Hz  50%</text>
+        <polyline points="16,195 90,195 90,165 108,165 108,195 126,195 126,165 152,165 152,195 260,195 260,165 278,165 278,195 310,195 310,165 340,165 340,195 584,195" fill="none" stroke="#f472b6" stroke-width="2"/>
+        <text x="16" y="158" fill="#f472b6" font-family="Consolas" font-size="10">CH3 I2C SDA    Vpp:3.30V  100kHz</text>
+      </svg>`
+    };
+    const setTab = k => {
+      stage.innerHTML = views[k];
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === k));
+    };
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+    setTab('pcb');
   </script>
 </body>
 </html>
